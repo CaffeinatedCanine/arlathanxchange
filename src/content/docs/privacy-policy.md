@@ -76,15 +76,7 @@ We use the following third-party tools to help us administer exchanges:
   usernames and sign-up preferences. AutoAO3App does **not** receive email
   addresses. We use this tool solely for exchange matching purposes.
 
-### 3.3 Discord
-
-Our exchange communities use Discord servers operated by The Hanged Man Club. If
-any Discord bots are used within those servers that process data outside the
-Discord platform (such as usernames or user IDs), this will be noted here. When
-you join or interact with our Discord servers, your interactions are subject to
-Discord's Privacy Policy at https://discord.com/privacy.
-
-### 3.4 Internal Member and Safety Database
+### 3.3 Internal Member and Safety Database
 
 The Hanged Man Club maintains an internal database to track active members and
 ensure the safety and integrity of our community spaces and projects. This
