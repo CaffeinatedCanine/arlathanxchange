@@ -7,7 +7,12 @@ main {
   line-height: 1.5rem;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: "Josefin Slab Variable", serif;
   color: var(--sl-color-text-accent) !important;
 }
@@ -98,10 +103,12 @@ form#extensionForm button:disabled {
   padding: 0.25rem 0.5rem;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   pointer-events: none;
   position: absolute;
-  bottom: 100%; 
+  bottom: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(2px);
   margin-bottom: 0.1rem;
@@ -153,6 +160,10 @@ form#extensionForm button:disabled {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

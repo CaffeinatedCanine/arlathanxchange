@@ -1,12 +1,12 @@
 ---
 import type { ImageMetadata } from "astro";
-import type { SocialsSchema } from "@fujocoded/zod-transform-socials";
+import type { SocialsLinksData } from "@fujocoded/zod-transform-socials/zod4";
 import { Icon } from "astro-icon/components";
 
 interface Props {
   name: string;
   avatar: ImageMetadata;
-  links: Array<SocialsSchema>;
+  links: Array<SocialLinksData>;
 }
 
 const props = Astro.props;

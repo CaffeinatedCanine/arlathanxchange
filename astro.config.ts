@@ -1,7 +1,6 @@
 // @ts-check
 
 import { defineConfig } from "astro/config";
-import favicons from "astro-favicons";
 import icon from "astro-icon";
 import metaTags from "astro-meta-tags";
 import react from "@astrojs/react";
@@ -10,6 +9,7 @@ import starlight from "@astrojs/starlight";
 import starlightImageZoom from "starlight-image-zoom";
 import starlightLinksValidator from "starlight-links-validator";
 import starlightThemeFlexoki from "starlight-theme-flexoki";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,26 +24,37 @@ export default defineConfig({
         starlightThemeFlexoki({ accentColor: "green" }),
       ],
       title: "Arlathan eXchange",
+      favicon: "/favicon.svg",
       customCss: ["./src/assets/styles/global.css"],
       logo: {
         src: "/public/favicon.svg",
       },
       pagefind: false,
-      social: {
-        blueSky: "https://bsky.app/profile/arlathanxchange.bsky.social",
-        discord: "https://discord.gg/F73NDYMeGC",
-      },
+      social: [
+        {
+          icon: "blueSky",
+          label: "BlueSky",
+          href: "https://bsky.app/profile/arlathanxchange.bsky.social",
+        },
+        {
+          icon: "discord",
+          label: "Discord",
+          href: "https://discord.gg/F73NDYMeGC",
+        },
+      ],
       components: {
+        Footer: "./src/components/Footer.astro",
         SocialIcons: "./src/components/SocialLinks.astro",
       },
       sidebar: [
         {
           label: "Info",
-          autogenerate: { directory: "info" },
+          items: [{ autogenerate: { directory: "info" } }],
         },
         {
           label: "Tutorials",
-          autogenerate: { directory: "tutorials" },
+          // Autogenerate links for the 'constellations' directory.
+          items: [{ autogenerate: { directory: "tutorials" } }],
         },
         {
           label: "Exchange Links",
@@ -113,7 +124,6 @@ export default defineConfig({
         },
       ],
     }),
-    favicons(),
     robotsTxt({
       policy: [
         {
@@ -148,4 +158,8 @@ export default defineConfig({
     icon(),
     react(),
   ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });
