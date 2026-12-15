@@ -1,0 +1,28 @@
+---
+import Footer from "@astrojs/starlight/components/Footer.astro";
+
+const year = new Date().getFullYear();
+---
+
+<Footer />
+
+<div class="footer">
+  &copy; {year}&nbsp;
+  <a href="https://thehangedman.club" class="link">The Hanged Man Club</a>. All
+  rights reserved.
+  <br />
+  <a href="/privacy-policy" class="link block pt-2"> Privacy Policy </a>
+</div>
+
+<style>
+  @reference "tailwindcss";
+  @reference "../styles/global.css";
+
+  .footer {
+    @apply border-t mx-auto mt-4 w-2/3 py-4 text-center text-sm;
+  }
+
+  .link {
+    @apply underline! decoration-wavy! hover:decoration-0! text-[#cecdc3]! hover:text-[#a0af54]!;
+  }
+</style>
